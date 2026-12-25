@@ -235,3 +235,7 @@ section+section.stage,.stage{margin:20px 0 0;scroll-margin:64px 0 96px;outline:0
 @media(min-width:600px){.lab .planes.two{grid-template-columns:1fr 1fr}}
 .lab .fin,#lab .fin{width:100%;min-height:48px;margin-top:6px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px 12px;font:inherit;font-size:1.1rem}
 #lab .pick{display:flex;flex-wrap:wrap;margin:0 0 12px;gap:8px}#lab .say{margin:12px 0 0;padding:0}#lab .say p:last-child{margin-bottom:0}#lab .card{margin-bottom:0}#lab+section{margin-top:16px}#lab .pick+.seg{margin-bottom:12px}
+
+.cols,.qside,.qmain{display:contents}
+@media(min-width:900px) and (orientation:landscape){main.solve{max-width:1160px}.solve .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}.solve .qside{display:block;position:sticky;top:64px;max-height:calc(100vh - 160px);overflow:auto}.solve .qmain{display:block;min-width:0}.solve .qside .bt.clip{max-height:none;-webkit-mask-image:none;mask-image:none}.solve .qside [data-body],.solve .go [data-help=body]{display:none}}
+@media(max-width:599px){.lab .planes.two canvas{width:min(100%,33vh)!important;margin-inline:auto;display:block}}

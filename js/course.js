@@ -13,7 +13,9 @@ export const COURSE={
  "sources": {
   "exam": "בחינות",
   "homework": "תרגילי בית",
-  "american": "שאלות אמריקאיות"
+  "american": "שאלות אמריקאיות",
+  "lecture": "הרצאות",
+  "recitation": "חוברת תרגולים"
  },
  "conventions": [],
  "imaginary": "i",

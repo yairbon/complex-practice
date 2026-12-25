@@ -24,6 +24,8 @@ export function logError(id,kind,note){
   S.errors[id]={...e,note:note??e.note,status:'open',step:0,count:e.count+1,due:inDays(now,1),updatedAt:now};save();
 }
 export function setNote(id,note){const e=S.errors[id];if(e){e.note=note;e.updatedAt=Date.now();save()}}
+/** Puts a mistake back as it was before an attempt; with nothing before it, takes it out. */
+export function restoreError(id,before){if(!before)return closeError(id);S.errors[id]={...before,updatedAt:Date.now()};save()}
 export function closeError(id,status='removed'){const e=S.errors[id];if(e){e.status=status;e.updatedAt=Date.now();save()}}
 /** grade: good | partial | bad. A good answer on an open error moves it 1, 3, 7, 16 days ahead, then resolves it. */
 export function grade(id,g){
