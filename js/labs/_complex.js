@@ -178,6 +178,8 @@ const MAX=['z^2+1','z^2-1','e^z','z+3','1/(z-3)','z^3+z+1'];
 export const extremes=(f,c,r)=>{let hi=null,lo=null,bad=false;const see=z=>{const v=abs(f(z));if(!Number.isFinite(v)||v>1e6){bad=true;return}if(!hi||v>hi.v+1e-12)hi={z,v};if(!lo||v<lo.v-1e-12)lo={z,v}};
   see(c);for(let i=1;i<=24;i++)for(let k=0;k<96;k++)see(add(c,polar(r*i/24,2*PI*k/96)));
   for(let s=r/24;s>1e-6;s/=2)for(const b of [hi,lo])if(b){const o=sub(b.z,c),a=abs(o),t=arg(o);for(const [da,dt] of [[s,0],[-s,0],[0,s],[0,-s]]){const R=Math.min(r,Math.max(0,a+da));see(add(c,polar(R,t+dt/Math.max(a,.1))))}}
+  // An analytic f never exceeds its edge maximum inside the disk, so a larger value inside means a singularity.
+  if(hi){let edge=0;for(let k=0;k<4096;k++){const v=abs(f(add(c,polar(r,2*PI*k/4096))));if(v>edge)edge=v}if(hi.v>edge*(1+1e-3)+1e-9&&abs(sub(hi.z,c))<r*(1-1e-6))bad=true}
   return{hi,lo,bad}};
 export const MAXF=MAX;
 function max(root){
