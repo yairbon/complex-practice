@@ -4,7 +4,6 @@ export const COURSE={
  "name": "פונקציות מרוכבות",
  "weeks": 13,
  "est": [
-  10,
   11,
   12,
   13
